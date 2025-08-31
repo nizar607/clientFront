@@ -1,0 +1,171 @@
+<div class="auth-modal-overlay" *ngIf="isVisible" (click)="onBackdropClick($event)">
+  <div class="auth-modal-container">
+    <div class="auth-modal-header">
+      <h2>{{ isLoginMode ? 'Welcome Back' : 'Create Account' }}</h2>
+      <button class="close-btn" (click)="close()">
+        <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+        </svg>
+      </button>
+    </div>
+
+    <div class="auth-modal-body">
+      <div class="auth-tabs">
+        <button 
+          class="tab-btn" 
+          [class.active]="isLoginMode" 
+          (click)="isLoginMode = true">
+          Sign In
+        </button>
+        <button 
+          class="tab-btn" 
+          [class.active]="!isLoginMode" 
+          (click)="isLoginMode = false">
+          Sign Up
+        </button>
+      </div>
+
+      <!-- Login Form -->
+      <form *ngIf="isLoginMode" [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="auth-form">
+        <div class="form-group">
+          <label for="loginEmail">Email</label>
+          <input 
+            type="email" 
+            id="loginEmail" 
+            formControlName="email" 
+            class="form-control"
+            [class]="{ 'is-invalid': submitted && loginControls['email'].errors }"
+            placeholder="Enter your email"
+          />
+          <div *ngIf="submitted && loginControls['email'].errors" class="invalid-feedback">
+            <span *ngIf="loginControls['email'].errors?.['required']">Email is required</span>
+            <span *ngIf="loginControls['email'].errors?.['email']">Please enter a valid email</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="loginPassword">Password</label>
+          <input 
+            type="password" 
+            id="loginPassword" 
+            formControlName="password" 
+            class="form-control"
+            [class]="{ 'is-invalid': submitted && loginControls['password'].errors }"
+            placeholder="Enter your password"
+          />
+          <div *ngIf="submitted && loginControls['password'].errors" class="invalid-feedback">
+            <span *ngIf="loginControls['password'].errors?.['required']">Password is required</span>
+            <span *ngIf="loginControls['password'].errors?.['minlength']">Password must be at least 6 characters</span>
+          </div>
+        </div>
+
+        <div *ngIf="error" class="alert alert-danger">
+          {{ error }}
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block" [disabled]="loading">
+          <span *ngIf="!loading">Sign In</span>
+          <span *ngIf="loading">
+            <i class="spinner-border spinner-border-sm"></i> Signing in...
+          </span>
+        </button>
+      </form>
+
+      <!-- Register Form -->
+      <form *ngIf="!isLoginMode" [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="auth-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="firstName">First Name</label>
+            <input 
+              type="text" 
+              id="firstName" 
+              formControlName="firstName" 
+              class="form-control"
+              [class]="{ 'is-invalid': submitted && registerControls['firstName'].errors }"
+              placeholder="First name"
+            />
+            <div *ngIf="submitted && registerControls['firstName'].errors" class="invalid-feedback">
+              <span *ngIf="registerControls['firstName'].errors?.['required']">First name is required</span>
+              <span *ngIf="registerControls['firstName'].errors?.['minlength']">Minimum 2 characters</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="lastName">Last Name</label>
+            <input 
+              type="text" 
+              id="lastName" 
+              formControlName="lastName" 
+              class="form-control"
+              [class]="{ 'is-invalid': submitted && registerControls['lastName'].errors }"
+              placeholder="Last name"
+            />
+            <div *ngIf="submitted && registerControls['lastName'].errors" class="invalid-feedback">
+              <span *ngIf="registerControls['lastName'].errors?.['required']">Last name is required</span>
+              <span *ngIf="registerControls['lastName'].errors?.['minlength']">Minimum 2 characters</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="registerEmail">Email</label>
+          <input 
+            type="email" 
+            id="registerEmail" 
+            formControlName="email" 
+            class="form-control"
+            [class]="{ 'is-invalid': submitted && registerControls['email'].errors }"
+            placeholder="Enter your email"
+          />
+          <div *ngIf="submitted && registerControls['email'].errors" class="invalid-feedback">
+            <span *ngIf="registerControls['email'].errors?.['required']">Email is required</span>
+            <span *ngIf="registerControls['email'].errors?.['email']">Please enter a valid email</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="registerPassword">Password</label>
+          <input 
+            type="password" 
+            id="registerPassword" 
+            formControlName="password" 
+            class="form-control"
+            [class]="{ 'is-invalid': submitted && registerControls['password'].errors }"
+            placeholder="Enter your password"
+          />
+          <div *ngIf="submitted && registerControls['password'].errors" class="invalid-feedback">
+            <span *ngIf="registerControls['password'].errors?.['required']">Password is required</span>
+            <span *ngIf="registerControls['password'].errors?.['minlength']">Password must be at least 6 characters</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="confirmPassword">Confirm Password</label>
+          <input 
+            type="password" 
+            id="confirmPassword" 
+            formControlName="confirmPassword" 
+            class="form-control"
+            [class]="{ 'is-invalid': submitted && (registerControls['confirmPassword'].errors || registerForm.errors?.['passwordMismatch']) }"
+            placeholder="Confirm your password"
+          />
+          <div *ngIf="submitted && (registerControls['confirmPassword'].errors || registerForm.errors?.['passwordMismatch'])" class="invalid-feedback">
+            <span *ngIf="registerControls['confirmPassword'].errors?.['required']">Please confirm your password</span>
+            <span *ngIf="registerForm.errors?.['passwordMismatch']">Passwords do not match</span>
+          </div>
+        </div>
+
+        <div *ngIf="error" class="alert alert-danger">
+          {{ error }}
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block" [disabled]="loading">
+          <span *ngIf="!loading">Create Account</span>
+          <span *ngIf="loading">
+            <i class="spinner-border spinner-border-sm"></i> Creating...
+          </span>
+        </button>
+      </form>
+    </div>
+  </div>
+</div>

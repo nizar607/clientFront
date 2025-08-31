@@ -1,0 +1,389 @@
+<!-- Admin Edit Toggle -->
+<!-- Loading State -->
+@if (loading$ | async) {
+<div class="loading-container">
+    <div class="spinner"></div>
+    <p>Loading homepage content...</p>
+</div>
+}
+
+<!-- Error State -->
+@if (error$ | async; as error) {
+<div class="error-container">
+    <p>Error loading content: {{ error }}</p>
+</div>
+}
+
+<!-- Main Content -->
+<!-- Hero Section -->
+<section class="hero" id="home">
+    <div class="hero-container">
+        <div class="hero-content">
+            <h1 #heroTitle 
+                [contentEditable]="editingMode && isAdmin" 
+                (blur)="updateContent('heroTitle', heroTitle.textContent || '')" 
+                (click)="startEditing('hero', 'title')"
+                [class.editable]="editingMode && isAdmin"
+                [innerHTML]="content.heroTitle">
+            </h1>
+            <p #heroSubtitle 
+               [contentEditable]="editingMode && isAdmin" 
+               (blur)="updateContent('heroSubtitle', heroSubtitle.textContent || '')" 
+               (click)="startEditing('hero', 'subtitle')"
+               [class.editable]="editingMode && isAdmin">
+               {{ content.heroSubtitle }}
+            </p>
+            <div class="hero-buttons">
+                <a #heroPrimaryCta href="#collections" class="btn-primary" 
+                   [contentEditable]="editingMode && isAdmin" 
+                   (blur)="updateContent('heroPrimaryCta', heroPrimaryCta.textContent || '')" 
+                   [class.editable]="editingMode && isAdmin">
+                    {{ content.heroPrimaryCta }}
+                    <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                    </svg>
+                </a>
+                <a #heroSecondaryCta href="#featured" class="btn-secondary" 
+                   [contentEditable]="editingMode && isAdmin" 
+                   (blur)="updateContent('heroSecondaryCta', heroSecondaryCta.textContent || '')" 
+                   [class.editable]="editingMode && isAdmin">
+                   {{ content.heroSecondaryCta }}
+                </a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <img [src]="getImageUrl('heroImage')"
+                alt="Luxury Living Room">
+            @if (editingMode && isAdmin) {
+            <div class="hero-bg-upload image-upload-overlay">
+                <button class="btn btn-sm btn-primary" (click)="heroImg.click()">
+                    Change Background
+                </button>
+                <input #heroImg type="file" accept="image/*" style="display: none;"
+                       (change)="onImageUpload($event, 'heroImage')">
+            </div>
+            }
+        </div>
+    </div>
+</section>
+
+
+
+<section class="experience-modern">
+    <div class="experience-container-modern">
+        <div class="experience-header">
+            <h2 #experienceTitle class="section-title fade-in" 
+            [contentEditable]="editingMode && isAdmin" 
+            (blur)="updateContent('experienceTitle', experienceTitle.textContent || '')" 
+            (click)="startEditing('experience', 'title')"
+            [class.editable]="editingMode && isAdmin">
+            {{ content.experienceTitle }}
+        </h2>
+        <p #experienceSubtitle class="section-subtitle fade-in" 
+           [contentEditable]="editingMode && isAdmin" 
+           (blur)="updateContent('experienceSubtitle', experienceSubtitle.textContent || '')" 
+           (click)="startEditing('experience', 'subtitle')"
+           [class.editable]="editingMode && isAdmin">
+           {{ content.experienceSubtitle }}
+        </p>
+        </div>
+ 
+        <div class="experience-features">
+            <div class="feature-grid">
+                <!-- Feature 1 -->
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <span class="card-number-modern">{{ content.feature1Number }}</span>
+                    </div>
+                    <div class="card-content-modern">
+                        <h3 #feature1Title 
+                            [contentEditable]="editingMode && isAdmin" 
+                            (blur)="updateContent('feature1Title', feature1Title.textContent || '')" 
+                            (click)="startEditing('feature1', 'title')"
+                            [class.editable]="editingMode && isAdmin">
+                            {{ content.feature1Title }}
+                        </h3>
+                        <p #feature1Description 
+                           [contentEditable]="editingMode && isAdmin" 
+                           (blur)="updateContent('feature1Description', feature1Description.textContent || '')" 
+                           (click)="startEditing('feature1', 'description')"
+                           [class.editable]="editingMode && isAdmin">
+                           {{ content.feature1Description }}
+                        </p>
+                        <a #feature1Link href="#" class="card-link-modern" 
+                           [contentEditable]="editingMode && isAdmin" 
+                           (blur)="updateContent('feature1Link', feature1Link.textContent || '')" 
+                           (click)="startEditing('feature1', 'link')"
+                           [class.editable]="editingMode && isAdmin">
+                           {{ content.feature1Link }}
+                           <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                           </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <span class="card-number-modern">{{ content.feature2Number }}</span>
+                    </div>
+                    <div class="card-content-modern">
+                        <h3 #feature2Title 
+                            [contentEditable]="editingMode && isAdmin" 
+                            (blur)="updateContent('feature2Title', feature2Title.textContent || '')" 
+                            (click)="startEditing('feature2', 'title')"
+                            [class.editable]="editingMode && isAdmin">
+                            {{ content.feature2Title }}
+                        </h3>
+                        <p #feature2Description 
+                           [contentEditable]="editingMode && isAdmin" 
+                           (blur)="updateContent('feature2Description', feature2Description.textContent || '')" 
+                           (click)="startEditing('feature2', 'description')"
+                           [class.editable]="editingMode && isAdmin">
+                           {{ content.feature2Description }}
+                        </p>
+                        <a #feature2Link href="#" class="card-link-modern" 
+                           [contentEditable]="editingMode && isAdmin" 
+                           (blur)="updateContent('feature2Link', feature2Link.textContent || '')" 
+                           (click)="startEditing('feature2', 'link')"
+                           [class.editable]="editingMode && isAdmin">
+                           {{ content.feature2Link }}
+                           <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                           </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <span class="card-number-modern">{{ content.feature3Number }}</span>
+                    </div>
+                    <div class="card-content-modern">
+                        <h3 #feature3Title 
+                            [contentEditable]="editingMode && isAdmin" 
+                            (blur)="updateContent('feature3Title', feature3Title.textContent || '')" 
+                            (click)="startEditing('feature3', 'title')"
+                            [class.editable]="editingMode && isAdmin">
+                            {{ content.feature3Title }}
+                        </h3>
+                        <p #feature3Description 
+                           [contentEditable]="editingMode && isAdmin" 
+                           (blur)="updateContent('feature3Description', feature3Description.textContent || '')" 
+                           (click)="startEditing('feature3', 'description')"
+                           [class.editable]="editingMode && isAdmin">
+                           {{ content.feature3Description }}
+                        </p>
+                        <a #feature3Link href="#" class="card-link-modern" 
+                           [contentEditable]="editingMode && isAdmin" 
+                           (blur)="updateContent('feature3Link', feature3Link.textContent || '')" 
+                           (click)="startEditing('feature3', 'link')"
+                           [class.editable]="editingMode && isAdmin">
+                           {{ content.feature3Link }}
+                           <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                           </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Showcase Gallery -->
+<section class="showcase-gallery container-fluid" id="featured">
+    <div class="gallery-container">
+        <div class="gallery-header fade-in">
+            <div class="header-content">
+                <h2 #galleryTitle 
+                    [contentEditable]="editingMode && isAdmin" 
+                    (blur)="updateContent('galleryTitle', galleryTitle.textContent || '')" 
+                    (click)="startEditing('gallery', 'title')"
+                    [class.editable]="editingMode && isAdmin">
+                    {{ content.galleryTitle }}
+                </h2>
+                <p #gallerySubtitle 
+                   [contentEditable]="editingMode && isAdmin" 
+                   (blur)="updateContent('gallerySubtitle', gallerySubtitle.textContent || '')" 
+                   (click)="startEditing('gallery', 'subtitle')"
+                   [class.editable]="editingMode && isAdmin">
+                   {{ content.gallerySubtitle }}
+                </p>
+            </div>
+            <div class="gallery-nav">
+                <button class="nav-btn active" data-category="all">All</button>
+                <button class="nav-btn" data-category="living">Living</button>
+                <button class="nav-btn" data-category="dining">Dining</button>
+                <button class="nav-btn" data-category="bedroom">Bedroom</button>
+            </div>
+        </div>
+
+        <div class="gallery-masonry">
+            <div class="gallery-item large living fade-in" data-category="living">
+                <div class="item-image">
+                    <img [src]="getImageUrl('featuredProduct1Image')" [alt]="content.featuredProduct1Name">
+                    @if (editingMode && isAdmin) {
+                    <div class="image-upload-overlay">
+                        <button class="btn btn-sm btn-primary" (click)="featuredProduct1Img.click()">
+                            Change Image
+                        </button>
+                        <input #featuredProduct1Img type="file" accept="image/*" style="display: none;"
+                               (change)="onImageUpload($event, 'featuredProduct1Image')">
+                    </div>
+                    }
+                    <div class="item-overlay">
+                        <div class="item-info">
+                            <h3 #featuredProduct1Name 
+                                [contentEditable]="editingMode && isAdmin" 
+                                (blur)="updateContent('featuredProduct1Name', featuredProduct1Name.textContent || '')" 
+                                (click)="startEditing('featuredProduct1', 'name')"
+                                [class.editable]="editingMode && isAdmin">
+                                {{ content.featuredProduct1Name }}
+                            </h3>
+                            <p #featuredProduct1Price class="item-price" 
+                               [contentEditable]="editingMode && isAdmin" 
+                               (blur)="updateContent('featuredProduct1Price', featuredProduct1Price.textContent || '')" 
+                               (click)="startEditing('featuredProduct1', 'price')"
+                               [class.editable]="editingMode && isAdmin">
+                               {{ content.featuredProduct1Price }}
+                            </p>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="gallery-item medium dining fade-in" data-category="dining">
+                <div class="item-image">
+                    <img [src]="getImageUrl('featuredProduct2Image')" [alt]="content.featuredProduct2Name">
+                    @if (editingMode && isAdmin) {
+                    <div class="image-upload-overlay">
+                        <button class="btn btn-sm btn-primary" (click)="featuredProduct2Img.click()">
+                            Change Image
+                        </button>
+                        <input #featuredProduct2Img type="file" accept="image/*" style="display: none;"
+                               (change)="onImageUpload($event, 'featuredProduct2Image')">
+                    </div>
+                    }
+                    <div class="item-overlay">
+                        <div class="item-info">
+                            <h3 #featuredProduct2Name 
+                                [contentEditable]="editingMode && isAdmin" 
+                                (blur)="updateContent('featuredProduct2Name', featuredProduct2Name.textContent || '')" 
+                                (click)="startEditing('featuredProduct2', 'name')"
+                                [class.editable]="editingMode && isAdmin">
+                                {{ content.featuredProduct2Name }}
+                            </h3>
+                            <p #featuredProduct2Price class="item-price" 
+                               [contentEditable]="editingMode && isAdmin" 
+                               (blur)="updateContent('featuredProduct2Price', featuredProduct2Price.textContent || '')" 
+                               (click)="startEditing('featuredProduct2', 'price')"
+                               [class.editable]="editingMode && isAdmin">
+                               {{ content.featuredProduct2Price }}
+                            </p>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="gallery-item small bedroom fade-in" data-category="bedroom">
+                <div class="item-image">
+                    <img [src]="getImageUrl('featuredProduct3Image')" [alt]="content.featuredProduct3Name">
+                    @if (editingMode && isAdmin) {
+                    <div class="image-upload-overlay">
+                        <button class="btn btn-sm btn-primary" (click)="featuredProduct3Img.click()">
+                            Change Image
+                        </button>
+                        <input #featuredProduct3Img type="file" accept="image/*" style="display: none;"
+                               (change)="onImageUpload($event, 'featuredProduct3Image')">
+                    </div>
+                    }
+                    <div class="item-overlay">
+                        <div class="item-info">
+                            <h3 #featuredProduct3Name 
+                                [contentEditable]="editingMode && isAdmin" 
+                                (blur)="updateContent('featuredProduct3Name', featuredProduct3Name.textContent || '')" 
+                                (click)="startEditing('featuredProduct3', 'name')"
+                                [class.editable]="editingMode && isAdmin">
+                                {{ content.featuredProduct3Name }}
+                            </h3>
+                            <p #featuredProduct3Price class="item-price" 
+                               [contentEditable]="editingMode && isAdmin" 
+                               (blur)="updateContent('featuredProduct3Price', featuredProduct3Price.textContent || '')" 
+                               (click)="startEditing('featuredProduct3', 'price')"
+                               [class.editable]="editingMode && isAdmin">
+                               {{ content.featuredProduct3Price }}
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="gallery-item wide living fade-in" data-category="living">
+                <div class="item-content">
+                    <div class="content-text">
+                        <h3 #artisanTitle [contentEditable]="editingMode && isAdmin" (blur)="updateContent('artisanTitle', artisanTitle.textContent || '')" [class.editable]="editingMode && isAdmin">{{ content.artisanTitle }}</h3>
+                        <p #artisanDescription [contentEditable]="editingMode && isAdmin" (blur)="updateContent('artisanDescription', artisanDescription.textContent || '')" [class.editable]="editingMode && isAdmin">{{ content.artisanDescription }}</p>
+                        <a #artisanLink href="#" class="content-link" [contentEditable]="editingMode && isAdmin" (blur)="updateContent('artisanLink', artisanLink.textContent || '')" [class.editable]="editingMode && isAdmin">{{ content.artisanLink }}</a>
+                    </div>
+                    <div class="content-image">
+                        <img [src]="getImageUrl('artisanImage') || 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80'"
+                            alt="Craftsperson">
+                        @if (editingMode && isAdmin) {
+                        <div class="image-upload-overlay">
+                            <button class="btn btn-sm btn-primary" (click)="artisanImg.click()">
+                                Change Image
+                            </button>
+                            <input #artisanImg type="file" accept="image/*" style="display: none;"
+                                   (change)="onImageUpload($event, 'artisanImage')">
+                        </div>
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <div class="gallery-item tall dining fade-in" data-category="dining">
+                <div class="item-image">
+                    <img [src]="getImageUrl('diningInfoImage') || 'https://images.unsplash.com/photo-1449824913935-59a10b8d2000?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80'"
+                        alt="Dining Experience">
+                    @if (editingMode && isAdmin) {
+                    <div class="image-upload-overlay">
+                        <button class="btn btn-sm btn-primary" (click)="diningImg.click()">
+                            Change Image
+                        </button>
+                        <input #diningImg type="file" accept="image/*" style="display: none;"
+                               (change)="onImageUpload($event, 'diningInfoImage')">
+                    </div>
+                    }
+                    <div class="item-overlay">
+                        <div class="item-info">
+                            <h3 #diningInfoTitle [contentEditable]="editingMode && isAdmin" (blur)="updateContent('diningInfoTitle', diningInfoTitle.textContent || '')" [class.editable]="editingMode && isAdmin">{{ content.diningInfoTitle }}</h3>
+                            <p #diningInfoDescription class="item-description" [contentEditable]="editingMode && isAdmin" (blur)="updateContent('diningInfoDescription', diningInfoDescription.textContent || '')" [class.editable]="editingMode && isAdmin">{{ content.diningInfoDescription }}</p>
+                            <button #diningInfoButton class="quick-view" [contentEditable]="editingMode && isAdmin" (blur)="updateContent('diningInfoButton', diningInfoButton.textContent || '')" [class.editable]="editingMode && isAdmin">{{ content.diningInfoButton }}</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+    </div>
+</section>
+
+<!-- Newsletter -->
+<section class="newsletter">
+    <div class="newsletter-container">
+        <h2 #newsletterTitle class="text-white" [contentEditable]="editingMode && isAdmin" (blur)="updateContent('newsletterTitle', newsletterTitle.textContent || '')" [class.editable]="editingMode && isAdmin">{{ content.newsletterTitle || 'Stay Connected' }}</h2>
+        <p #newsletterText [contentEditable]="editingMode && isAdmin" (blur)="updateContent('newsletterText', newsletterText.textContent || '')" [class.editable]="editingMode && isAdmin">{{ content.newsletterText || 'Be the first to discover our latest collections, exclusive designs, and special offers crafted just for you.' }}
+        </p>
+        <form class="newsletter-form">
+            <input type="email" class="newsletter-input" placeholder="Enter your email address" required>
+            <button type="submit" class="newsletter-btn">Subscribe</button>
+        </form>
+    </div>
+</section>

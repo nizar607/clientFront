@@ -1,0 +1,124 @@
+<!-- Main Content -->
+<div class="main-content">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-section">
+            <h3 class="sidebar-title">Search</h3>
+            <div class="search-container">
+                <svg class="search-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="m21 21-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                </svg>
+                <input type="text" class="search-input" [(ngModel)]="searchInput" id="search-input"
+                    placeholder="Search furniture..." oninput="searchProducts()">
+            </div>
+        </div>
+
+        <div class="sidebar-section">
+            <h3 class="sidebar-title">Categories</h3>
+            <div class="filter-group">
+                <label class="filter-label">
+                    <!-- <input type="checkbox" class="filter-checkbox" [(ngModel)]="allComplete" (change)="setAll($event?.target?.checked)"> -->
+                    All Categories
+                </label>
+            </div>
+            @for (category of checkBox.subtasks; track category) {
+            <div class="filter-group">
+                <label class="filter-label">
+                    <input type="checkbox" class="filter-checkbox" [(ngModel)]="category.completed"
+                        (ngModelChange)="updateAllComplete()">
+                    {{category.name}}
+                </label>
+            </div>
+            }
+        </div>
+
+        <div class="sidebar-section">
+            <h3 class="sidebar-title">Price Range</h3>
+            <div class="price-range-container">
+                <div class="price-range">
+                    <div class="price-input-wrapper">
+                        <div class="price-label">Min Price</div>
+                        <input type="number" class="price-input" [(ngModel)]="minSlider" placeholder="Min">
+
+                    </div>
+                    <div class="price-input-wrapper">
+                        <div class="price-label">Max Price</div>
+                        <input type="number" class="price-input" [(ngModel)]="maxSlider" placeholder="Max">
+                    </div>
+                </div>
+                <div class="price-range-display" id="price-range-display">
+                    All prices
+                </div>
+            </div>
+        </div>
+
+
+
+        <button class="filter-btn" (click)="searchArticles()">Apply Filters</button>
+    </aside>
+
+    <!-- Products Area -->
+    <main class="products-area">
+        <div class="products-header">
+            <h1 class="page-title">Furniture Collection</h1>
+            <select class="sort-select" (change)="sortProducts($event)">
+                <option value="default">Sort by</option>
+                <option value="price-low">Price: Low to High</option>
+                <option value="price-high">Price: High to Low</option>
+                <option value="name">Name: A to Z</option>
+            </select>
+        </div>
+
+        <div class="products-grid">
+            @for(article of articles; track article; let i = $index){
+            <div class="product-card" (click)="viewArticleDetails(article.id)">
+                <div class="product-image-container">
+                    <img [src]="article.image ? 'http://localhost:8080/api/files/'+article.image : 'https://fastly.picsum.photos/id/677/350/200.jpg?hmac=n3-Up8asdopiFMxG7LU8g_kRnqT7rYmbb6Z2qBJJSyQ'"
+                        class="product-image" [alt]="article.name">
+
+                    @if(isNewArticle(article.createdAt)) {
+                    <div class="product-badge">new</div>
+                    }
+                </div>
+                <div class="product-info">
+                    <div class="product-category">{{article.categoryName || 'Article'}}</div>
+                    <h3 class="product-name">{{article.name}}</h3>
+                    <div class="product-price">${{article.price}}</div>
+                    <div class="product-actions">
+                        <button [ngClass]="{ 
+                            'add-to-cart-btn': !article.inCart, 
+                            'remove-from-cart-btn': article.inCart
+                          }" (click)="addToCart(article, $event)">
+                            @if (!article.inCart) {
+                                <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="margin-right: 6px;">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4m0 0L7 13m0 0l-1.5 6M7 13l-1.5-6M17 21a2 2 0 100-4 2 2 0 000 4zM9 21a2 2 0 100-4 2 2 0 000 4z"></path>
+                                </svg>
+                                Add to Cart
+                            } @else {
+                                  <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="margin-right: 6px;">
+                                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                                  </svg>
+                                  Remove
+                              }
+                        </button>
+                        <button [ngClass]="{ 
+                            'wishlist-btn': !article.favorite, 
+                            'wishlist-btn-selected': article.favorite, 
+                            'bg-dark': article.favorite,
+                            'text-white': article.favorite
+                          }" (click)="addToWishlist(article, $event)">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                    d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z">
+                                </path>
+                            </svg>
+                        </button>
+
+                    </div>
+                </div>
+            </div>
+            }
+        </div>
+    </main>
+</div>
